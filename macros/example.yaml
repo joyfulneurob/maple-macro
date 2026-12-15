@@ -1,0 +1,46 @@
+# 宏定义示例：弩弓/弓箭手 循环挂机（原地左右清怪版）
+# 字段说明:
+#   loop[].keys   按键序列（组合键用多元素, 如 [ctrl, x]）
+#   loop[].times  重复次数
+#   loop[].hold   按住时长(秒)——留空则引擎随机 40~90ms
+# conditions      图色条件（需 --window 参数与 mss/opencv 依赖）
+#   roi           游戏窗口内坐标 x,y,w,h
+#   color         血条颜色 BGR
+#   below         低于该比例触发按键
+#   press         触发时按的键（喝药）
+
+name: 弩弓原地循环
+
+loop:
+  # 连发 3 箭
+  - keys: [x]
+    times: 3
+  # 捡东西
+  - keys: [z]
+    times: 3
+  # 向右走 0.6~0.8 秒（hold 固定值, 引擎已带 gap 随机）
+  - keys: [right]
+    hold: 0.7
+  # 再来一轮攻击
+  - keys: [x]
+    times: 3
+  - keys: [z]
+    times: 2
+  # 向左走回原点
+  - keys: [left]
+    hold: 0.7
+  # 定时跳一下防卡（冒险岛跳=alt 默认或自改键）
+  - keys: [alt]
+    times: 1
+
+conditions:
+  hp:
+    roi: [200, 40, 240, 12]      # ← 改成你游戏窗口内 HP 条实际坐标
+    color: [40, 40, 230]         # BGR 红色
+    below: 0.5                   # 血量 < 50% 喝药
+    press: [delete]              # ← 改成你的喝药快捷键
+  mp:
+    roi: [200, 60, 240, 12]
+    color: [200, 60, 40]         # BGR 蓝色
+    below: 0.3
+    press: [page_down]

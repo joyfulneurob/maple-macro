@@ -1,0 +1,72 @@
+# -*- coding: utf-8 -*-
+# 默认配置 — 复制为 config_custom.yaml 后修改，勿直接改本文件
+backend:
+  # 纯软件输入（推荐，无需买任何硬件）:
+  #   sendinput_sc  SendInput 扫描码模式（默认，DirectInput 游戏可收）
+  #   sendinput_vk  SendInput 虚拟键码（兼容降级）
+  #   postmessage   后台消息模式（窗口可遮挡；hwnd 必填，多数游戏不收）
+  #   interception  驱动级（需装驱动，见 docs/SOFTWARE_INPUT.md §4）
+  # 硬件输入（可选进阶）:
+  #   ch9329        CH9329 串口 HID（¥10-40，检测面最小）
+  #   virtual       无硬件回环测试
+  type: sendinput_sc
+  port: COM3            # 仅 ch9329 用。macOS: /dev/tty.usbserial-0001
+  baud: 9600            # 模块默认 9600，部分成品模块 115200
+  screen_w: 1920        # 游戏PC 屏幕分辨率（绝对坐标换算用）
+  screen_h: 1080
+  hwnd: 0               # 仅 postmessage 用；0 = 由 win32_target 自动找
+  device_id: 1          # 仅 interception 用
+
+game:
+  # 游戏窗口 (x,y,w,h)；留空 [] 则 Windows 下自动 FindWindow 定位客户区
+  window: [100, 50, 1024, 768]
+  auto_locate: true     # 优先自动定位，失败退回 window 手工值
+  # 怀旧服要求：窗口化 + 最小窗口 + 左上角开小地图
+
+profile: normal          # conservative / normal / fast
+
+combat:
+  monster_tpl: templates/monster/蓝蜗牛.png   # 用 tools/capture_template 截取
+  attack_key: x          # 普通攻击键
+  pick_key: z            # 拾取键
+  jump_key: alt
+  attack_burst: 3        # 每轮连击次数
+  attack_range_min: 120  # px：贴脸后退阈值
+  attack_range_max: 350  # px：靠近阈值
+  ideal_range: 220
+  loot_radius: 60
+  retreat_odds: 0.3      # 后退时边退边打概率
+  max_search_cycles: 15  # 本平台无怪多少轮后换点
+  tpl_threshold: 0.80
+
+potions:                 # 图色条件喝药（roi 是游戏窗口内坐标）
+  hp:
+    roi: [200, 40, 240, 12]
+    color: [40, 40, 230]      # BGR
+    below: 0.5
+    key: delete
+  mp:
+    roi: [200, 60, 240, 12]
+    color: [200, 60, 40]
+    below: 0.3
+    key: page_down
+
+char:                    # 角色定位（组队红条法：P 开组队后头顶红条）
+  search_region: [0, 300, 1024, 468]   # 只搜窗口下半区
+  color: [60, 60, 230]
+  tol: 60
+
+stuck:
+  samples: 4            # 连续 N 帧画面无变化 → 判卡死
+  pixel_diff: 25        # 单像素灰度差阈值
+  motion_ratio: 0.001   # 相邻帧变化像素占比低于该值 = "无变化"
+
+route: ""                # 路线 JSON 路径；空 = 纯战斗模式（原地刷怪）
+
+safety:
+  max_hours: 6           # 超时自动停止（挂机纪律：每天 4-6 小时）
+  busy_map_check: false  # 人工确认低人流图（视频举报是第二杀手）
+
+log:
+  level: INFO
+  save_debug_images: false

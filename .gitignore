@@ -1,0 +1,19 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+# 用户私有
+config/config_custom.yaml
+screenshot/
+routes/*.local.json
+# 打包
+dist/
+build/
+*.spec
+pkgs/
+# 系统
+.DS_Store
+# 本仓开发临时验证
+.slb-scratch/
+.slb-scratch-*
+logs/
